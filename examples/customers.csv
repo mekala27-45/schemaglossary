@@ -1,0 +1,25 @@
+customer_id,full_name,email,phone,city,country,is_active,created_at
+1001,Maya Sharma,maya.sharma0@example.com,+1 555 010 1000,Austin,US,true,2026-01-01 09:15:00
+1002,Liam Osei,liam.osei1@example.com,+1 555 010 1007,Denver,US,true,2026-02-02 09:15:00
+1003,Sofia Novak,sofia.novak2@example.com,+1 555 010 1014,Chicago,US,true,2026-03-03 09:15:00
+1004,Noah Garcia,noah.garcia3@example.com,+1 555 010 1021,Seattle,CA,true,2026-04-04 09:15:00
+1005,Ava Kim,ava.kim4@example.com,+1 555 010 1028,Miami,GB,false,2026-05-05 09:15:00
+1006,Ethan Haddad,ethan.haddad5@example.com,+1 555 010 1035,Boston,DE,true,2026-06-06 09:15:00
+1007,Mia Berg,mia.berg6@example.com,+1 555 010 1042,Austin,US,true,2026-07-07 09:15:00
+1008,Lucas Costa,lucas.costa7@example.com,+1 555 010 1049,Denver,US,true,2026-08-08 09:15:00
+1009,Amara Rao,amara.rao8@example.com,+1 555 010 1056,Chicago,US,true,2026-09-09 09:15:00
+1010,Owen Fischer,owen.fischer9@example.com,+1 555 010 1063,Seattle,CA,false,2026-01-10 09:15:00
+1011,Priya Ali,priya.ali10@example.com,+1 555 010 1070,Miami,GB,true,2026-02-11 09:15:00
+1012,Felix Moreau,felix.moreau11@example.com,+1 555 010 1077,Boston,DE,true,2026-03-12 09:15:00
+1013,Maya Sharma,maya.sharma12@example.com,+1 555 010 1084,Austin,US,true,2026-04-13 09:15:00
+1014,Liam Osei,liam.osei13@example.com,+1 555 010 1091,Denver,US,true,2026-05-14 09:15:00
+1015,Sofia Novak,sofia.novak14@example.com,+1 555 010 1098,Chicago,US,false,2026-06-15 09:15:00
+1016,Noah Garcia,noah.garcia15@example.com,+1 555 010 1105,Seattle,CA,true,2026-07-16 09:15:00
+1017,Ava Kim,ava.kim16@example.com,+1 555 010 1112,Miami,GB,true,2026-08-17 09:15:00
+1018,Ethan Haddad,ethan.haddad17@example.com,+1 555 010 1119,Boston,DE,true,2026-09-18 09:15:00
+1019,Mia Berg,mia.berg18@example.com,+1 555 010 1126,Austin,US,true,2026-01-19 09:15:00
+1020,Lucas Costa,lucas.costa19@example.com,+1 555 010 1133,Denver,US,false,2026-02-20 09:15:00
+1021,Amara Rao,amara.rao20@example.com,+1 555 010 1140,Chicago,US,true,2026-03-21 09:15:00
+1022,Owen Fischer,owen.fischer21@example.com,+1 555 010 1147,Seattle,CA,true,2026-04-22 09:15:00
+1023,Priya Ali,priya.ali22@example.com,+1 555 010 1154,Miami,GB,true,2026-05-23 09:15:00
+1024,Felix Moreau,felix.moreau23@example.com,+1 555 010 1161,Boston,DE,true,2026-06-24 09:15:00

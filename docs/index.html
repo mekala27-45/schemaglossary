@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>schemaglossary live demo</title>
+<style>
+:root{
+  --ink:#14202e;--muted:#5b6b7d;--card:#ffffff;--line:#e2e9f1;
+  --teal:#0d9488;--indigo:#4f46e5;--coral:#f0654a;--gold:#e8a33d;--rose:#d64570;
+  --shadow:0 18px 40px rgba(20,32,46,.12);--radius:18px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#f3f6fa;line-height:1.5}
+a{color:var(--indigo)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+.hero{position:relative;overflow:hidden;color:#fff;padding:3.2rem 1.25rem 5.5rem;
+  background:linear-gradient(120deg,#083b4c 0%,#0d6e6e 34%,#4f46e5 72%,#9333a6 100%);
+  background-size:180% 180%;animation:heroShift 14s ease-in-out infinite alternate}
+@keyframes heroShift{from{background-position:0% 40%}to{background-position:100% 60%}}
+.glow{position:absolute;border-radius:50%;filter:blur(50px);opacity:.55;pointer-events:none}
+.glow.one{width:320px;height:320px;background:#2dd4bf;top:-120px;right:-60px}
+.glow.two{width:260px;height:260px;background:#f0654a;bottom:-140px;left:8%}
+.hero-inner{position:relative;max-width:1060px;margin:0 auto}
+.eyebrow{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+  padding:.25rem .8rem;border-radius:999px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(2.4rem,6vw,3.8rem);margin:.7rem 0 .4rem;letter-spacing:-.02em}
+.lede{font-size:clamp(1.02rem,2.4vw,1.25rem);max-width:42rem;margin:0;color:#e6f2f5}
+.badges{margin-top:1.2rem;display:flex;flex-wrap:wrap;gap:.5rem}
+.badges span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);
+  padding:.3rem .75rem;border-radius:999px;font-size:.85rem}
+main{max-width:1060px;margin:-3.6rem auto 3rem;padding:0 1.25rem;position:relative}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-bottom:1.4rem}
+.stat{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.1rem 1.2rem;
+  border-top:5px solid var(--teal);transition:transform .25s ease}
+.stat:hover{transform:translateY(-4px)}
+.stat:nth-child(2){border-top-color:var(--indigo)}
+.stat:nth-child(3){border-top-color:var(--rose)}
+.stat:nth-child(4){border-top-color:var(--gold)}
+.stat b{font-size:2rem;display:block;line-height:1.1}
+.stat span{color:var(--muted);font-size:.9rem}
+.panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.4rem;margin-bottom:1.4rem}
+.panel h2{margin:.1rem 0 .4rem;font-size:1.45rem}
+.panel p.sub{color:var(--muted);margin:.2rem 0 1rem}
+.controls{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1rem}
+.controls input[type="search"]{flex:1 1 220px;padding:.65rem .9rem;border:1.5px solid var(--line);
+  border-radius:12px;font-size:1rem;color:var(--ink);background:#fbfcfe}
+.chip{border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:.55rem 1rem;
+  border-radius:999px;font-size:.92rem;cursor:pointer;transition:all .2s ease}
+.chip:hover{border-color:var(--teal);transform:translateY(-1px)}
+.chip[aria-pressed="true"]{background:linear-gradient(120deg,var(--teal),var(--indigo));color:#fff;border-color:transparent}
+.table-card{border:1.5px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.2rem;margin-bottom:1rem;background:#fbfcfe}
+.table-head{display:flex;flex-wrap:wrap;gap:.6rem;align-items:baseline;justify-content:space-between}
+.table-head h3{margin:0;font-size:1.25rem}
+.table-head span{color:var(--muted);font-size:.9rem}
+.column{display:grid;grid-template-columns:1fr;gap:.35rem;padding:.8rem 0;border-top:1px solid var(--line)}
+@media(min-width:720px){.column{grid-template-columns:190px 1fr 170px;gap:1rem;align-items:start}}
+.col-name{font-weight:700;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.95rem;word-break:break-word}
+.col-type{color:var(--muted);font-size:.85rem;font-family:ui-monospace,Menlo,monospace}
+.role{display:inline-block;background:#e8f6f3;color:#0b6e63;border:1px solid #bfe6dd;
+  padding:.12rem .6rem;border-radius:999px;font-size:.82rem;font-weight:600}
+.role.key{background:#eceaff;color:#3f37c9;border-color:#cfc9ff}
+.desc{margin:.3rem 0 .2rem}
+.evidence{color:var(--muted);font-size:.87rem;margin:0}
+.flag{display:inline-block;background:#fdeef2;color:#a11c44;border:1px solid #f6c3d2;
+  padding:.12rem .6rem;border-radius:999px;font-size:.82rem;font-weight:700;margin-top:.35rem}
+.conf{font-size:.85rem;color:var(--muted)}
+.bar{height:10px;background:#e7edf4;border-radius:999px;overflow:hidden;margin-top:.3rem}
+.bar i{display:block;height:100%;width:0;border-radius:999px;
+  background:linear-gradient(90deg,var(--teal),var(--indigo));transition:width .9s ease}
+.lineage{display:grid;gap:.9rem}
+.join{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;border:1.5px solid var(--line);
+  border-radius:14px;padding:1rem 1.1rem;background:linear-gradient(120deg,#f2fbfa,#f4f2ff)}
+.node{font-family:ui-monospace,Menlo,monospace;font-weight:700;background:#fff;border:1.5px solid var(--line);
+  padding:.45rem .8rem;border-radius:10px}
+.arrow{color:var(--coral);font-weight:800;font-size:1.2rem}
+.join .meta{color:var(--muted);font-size:.9rem;flex-basis:100%}
+.drift-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;padding:.7rem 0;border-top:1px solid var(--line)}
+.sev{font-weight:800;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;
+  padding:.2rem .65rem;border-radius:999px}
+.sev.breaking{background:#fde8e4;color:#a52a17}
+.sev.major{background:#fdf0dd;color:#8a5a08}
+.sev.minor{background:#e8f6f3;color:#0b6e63}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.step{border:1.5px solid var(--line);border-radius:14px;padding:1rem;background:#fbfcfe}
+.step b{display:block;margin-bottom:.3rem}
+.step span{color:var(--muted);font-size:.92rem}
+.empty{color:var(--muted);padding:1rem 0}
+footer{text-align:center;color:var(--muted);padding:0 1.25rem 2.5rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(prefers-reduced-motion:reduce){
+  .hero{animation:none}.bar i{transition:none}.stat,.chip{transition:none}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="glow one"></div><div class="glow two"></div>
+  <div class="hero-inner">
+    <span class="eyebrow">Data dictionary builder</span>
+    <h1>schemaglossary</h1>
+    <p class="lede">Point it at table files and get a data dictionary back: what each
+    column means, the evidence behind the call, where personal data hides, how tables
+    join, and what drifted since the last snapshot.</p>
+    <div class="badges">
+      <span>Meaning with evidence</span><span>Personal data flags</span>
+      <span>Lineage join hints</span><span>Drift grading</span><span>Go, standard library only</span>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="stats" aria-label="Sample summary">
+    <div class="stat"><b>3</b><span>tables profiled</span></div>
+    <div class="stat"><b>24</b><span>columns documented</span></div>
+    <div class="stat"><b>3</b><span>personal data columns</span></div>
+    <div class="stat"><b>2</b><span>join hints at full overlap</span></div>
+  </section>
+
+  <section class="panel" aria-labelledby="glossary-title">
+    <h2 id="glossary-title">Sample glossary</h2>
+    <p class="sub">A small shop dataset: customers, products, orders. Search a column,
+    or filter to keys and personal data. Confidence bars show how strongly name and
+    values agree.</p>
+    <div class="controls">
+      <input type="search" id="search" placeholder="Search columns, roles, tables" aria-label="Search columns">
+      <button class="chip" id="filter-all" aria-pressed="true">All columns</button>
+      <button class="chip" id="filter-keys" aria-pressed="false">Keys only</button>
+      <button class="chip" id="filter-flags" aria-pressed="false">Personal data only</button>
+    </div>
+    <p class="sr" aria-live="polite" id="live-note"></p>
+    <div id="tables"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="lineage-title">
+    <h2 id="lineage-title">Lineage hints</h2>
+    <p class="sub">Joins found from key naming, target uniqueness, type fit, and measured
+    value overlap. Both hints cover every distinct value on the source side.</p>
+    <div class="lineage" id="lineage"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="drift-title">
+    <h2 id="drift-title">Drift check</h2>
+    <p class="sub">The same shop after a schema edit. One column removed, a personal
+    data column added, a type widened, and a timestamp going mostly null.</p>
+    <div class="controls">
+      <button class="chip" id="drift-toggle" aria-pressed="false">Show drift report</button>
+      <span class="sev breaking" id="drift-verdict" hidden>Verdict: breaking</span>
+    </div>
+    <div id="drift" hidden></div>
+  </section>
+
+  <section class="panel" aria-labelledby="how-title">
+    <h2 id="how-title">How it works</h2>
+    <div class="steps">
+      <div class="step"><b>1. Profile</b><span>Type, null rate, distinct count, ranges, and value shapes for every column.</span></div>
+      <div class="step"><b>2. Infer meaning</b><span>Name tokens plus value evidence score each role. Weak signals stay low confidence.</span></div>
+      <div class="step"><b>3. Flag personal data</b><span>Contact, identifier, financial, and credential shapes flag even under neutral names. Raw flagged values never export.</span></div>
+      <div class="step"><b>4. Compare snapshots</b><span>Drift grades each change breaking, major, or minor so pipelines can block the right edits.</span></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>Sample data is synthetic. Run it on your own files with
+  <code>go run ./cmd/schemaglossary profile examples/customers.csv examples/orders.csv</code><br>
+  <a href="https://github.com/mekala27-45/schemaglossary">github.com/mekala27-45/schemaglossary</a></p>
+</footer>
+<script>
+"use strict";
+var TABLES = [
+ {name:"customers", rows:24, columns:[
+  {name:"customer_id",type:"integer",role:"primary_key",conf:0.85,desc:"Unique identifier for each row in customers.",ev:"name matches the table key pattern; every row holds a distinct non null value",key:true},
+  {name:"full_name",type:"text",role:"person_name",conf:0.50,desc:"Person name recorded on customers.",ev:"name points at a person name",flag:"direct_identifier (high)"},
+  {name:"email",type:"email",role:"email_address",conf:0.98,desc:"Email address recorded on customers.",ev:"name says email; values hold email shape",flag:"contact (high)"},
+  {name:"phone",type:"phone",role:"phone_number",conf:0.95,desc:"Phone number recorded on customers.",ev:"name says phone; values hold phone shape",flag:"contact (high)"},
+  {name:"city",type:"enum",role:"category",conf:0.75,desc:"Category value for city on customers.",ev:"name points at a category; only 6 distinct values across 24 rows"},
+  {name:"country",type:"enum",role:"category",conf:0.75,desc:"Category value for country on customers.",ev:"name points at a category; only 4 distinct values across 24 rows"},
+  {name:"is_active",type:"boolean",role:"boolean_flag",conf:0.85,desc:"Yes or no flag for is active on customers.",ev:"values are boolean; name reads as a yes or no flag"},
+  {name:"created_at",type:"datetime",role:"created_at",conf:0.90,desc:"Time the customer record was created.",ev:"name says created; values hold datetime shape"}
+ ]},
+ {name:"products", rows:8, columns:[
+  {name:"product_id",type:"integer",role:"primary_key",conf:0.85,desc:"Unique identifier for each row in products.",ev:"name matches the table key pattern; every row holds a distinct non null value",key:true},
+  {name:"sku",type:"text",role:"code",conf:0.45,desc:"Short code for sku on products.",ev:"name points at a short code"},
+  {name:"product_name",type:"text",role:"label",conf:0.55,desc:"Display label recorded on products.",ev:"name points at a display label"},
+  {name:"category",type:"enum",role:"category",conf:0.75,desc:"Category value for category on products.",ev:"name points at a category; only 4 distinct values across 8 rows"},
+  {name:"unit_price",type:"decimal",role:"money_amount",conf:0.80,desc:"Money amount for unit price on products.",ev:"name points at a money amount; decimal values fit money"},
+  {name:"stock_count",type:"integer",role:"count",conf:0.80,desc:"Count of stock count on products.",ev:"name points at a count; non negative integer values fit a count"}
+ ]},
+ {name:"orders", rows:36, columns:[
+  {name:"order_id",type:"integer",role:"primary_key",conf:0.85,desc:"Unique identifier for each row in orders.",ev:"name matches the table key pattern; every row holds a distinct non null value",key:true},
+  {name:"customer_id",type:"integer",role:"foreign_key",conf:0.70,desc:"Reference from orders to the related record it belongs to.",ev:"name ends in _id for another entity; values repeat across rows like a reference",key:true},
+  {name:"product_id",type:"integer",role:"foreign_key",conf:0.70,desc:"Reference from orders to the related record it belongs to.",ev:"name ends in _id for another entity; values repeat across rows like a reference",key:true},
+  {name:"status",type:"enum",role:"status",conf:0.85,desc:"Lifecycle status of the order record.",ev:"name points at a status; small repeated value set fits a status"},
+  {name:"channel",type:"enum",role:"category",conf:0.75,desc:"Category value for channel on orders.",ev:"name points at a category; only 3 distinct values across 36 rows"},
+  {name:"quantity",type:"integer",role:"count",conf:0.80,desc:"Count of quantity on orders.",ev:"name points at a count; non negative integer values fit a count"},
+  {name:"total_amount",type:"decimal",role:"money_amount",conf:0.80,desc:"Money amount for total amount on orders.",ev:"name points at a money amount; decimal values fit money"},
+  {name:"currency",type:"enum",role:"currency_code",conf:0.90,desc:"Currency code that the money amounts on orders are denominated in.",ev:"name says currency; values are three letters or fewer"},
+  {name:"ordered_at",type:"datetime",role:"timestamp",conf:0.75,desc:"Timestamp for ordered at on orders.",ev:"values hold datetime shape; name ends in _at like an event time"},
+  {name:"shipped_at",type:"datetime",role:"timestamp",conf:0.75,desc:"Timestamp for shipped at on orders.",ev:"values hold datetime shape; name ends in _at like an event time"}
+ ]}
+];
+var JOINS = [
+ {from:"orders.customer_id",to:"customers.customer_id",meta:"many to one, confidence 0.98. Column name points at the customers key, target reads as the table key, types fit, 100 percent of distinct values appear in the target."},
+ {from:"orders.product_id",to:"products.product_id",meta:"many to one, confidence 0.98. Column name points at the products key, target reads as the table key, types fit, 100 percent of distinct values appear in the target."}
+];
+var DRIFT = [
+ {sev:"breaking",text:"column_removed orders.channel: column orders.channel (enum, category) is gone"},
+ {sev:"major",text:"column_added orders.customer_email: arrived as email (email_address), new personal data"},
+ {sev:"major",text:"null_rate_shift orders.shipped_at: null rate moved from 0.25 to 0.83"},
+ {sev:"minor",text:"column_added orders.is_gift: arrived as boolean (boolean_flag)"},
+ {sev:"minor",text:"type_changed orders.quantity: integer to decimal, a widening"},
+ {sev:"minor",text:"cardinality_shift orders.shipped_at: distinct share moved from 0.64 to 0.17"}
+];
+var filter = "all";
+function esc(text){return String(text).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function visible(table,column,query){
+  if(filter==="keys" && !column.key) return false;
+  if(filter==="flags" && !column.flag) return false;
+  if(!query) return true;
+  var hay=(table.name+" "+column.name+" "+column.role+" "+column.type+" "+column.desc).toLowerCase();
+  return hay.indexOf(query)>=0;
+}
+function render(){
+  var query=document.getElementById("search").value.trim().toLowerCase();
+  var html="", shown=0;
+  TABLES.forEach(function(table){
+    var cols=table.columns.filter(function(c){return visible(table,c,query);});
+    if(!cols.length) return;
+    shown+=cols.length;
+    html+='<div class="table-card"><div class="table-head"><h3>'+esc(table.name)+
+      '</h3><span>'+table.rows+' rows profiled, '+cols.length+' of '+table.columns.length+' columns shown</span></div>';
+    cols.forEach(function(c){
+      html+='<div class="column"><div><div class="col-name">'+esc(c.name)+
+        '</div><div class="col-type">'+esc(c.type)+'</div></div><div>'+
+        '<span class="role'+(c.key?" key":"")+'">'+esc(c.role)+'</span>'+
+        '<p class="desc">'+esc(c.desc)+'</p><p class="evidence">Evidence: '+esc(c.ev)+'.</p>'+
+        (c.flag?'<span class="flag">Personal data: '+esc(c.flag)+'</span>':"")+
+        '</div><div class="conf">Confidence '+c.conf.toFixed(2)+
+        '<div class="bar" role="img" aria-label="confidence '+c.conf.toFixed(2)+'"><i data-w="'+Math.round(c.conf*100)+'"></i></div></div></div>';
+    });
+    html+="</div>";
+  });
+  document.getElementById("tables").innerHTML=html||'<p class="empty">No columns match. Clear the search or pick another filter.</p>';
+  document.getElementById("live-note").textContent=shown+" columns shown.";
+  requestAnimationFrame(function(){
+    document.querySelectorAll(".bar i").forEach(function(bar){bar.style.width=bar.dataset.w+"%";});
+  });
+}
+function setFilter(next){
+  filter=next;
+  ["all","keys","flags"].forEach(function(name){
+    document.getElementById("filter-"+name).setAttribute("aria-pressed",name===next?"true":"false");
+  });
+  render();
+}
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("filter-all").addEventListener("click",function(){setFilter("all");});
+document.getElementById("filter-keys").addEventListener("click",function(){setFilter("keys");});
+document.getElementById("filter-flags").addEventListener("click",function(){setFilter("flags");});
+document.getElementById("lineage").innerHTML=JOINS.map(function(j){
+  return '<div class="join"><span class="node">'+esc(j.from)+'</span><span class="arrow" aria-hidden="true">&rarr;</span>'+
+    '<span class="node">'+esc(j.to)+'</span><span class="meta">'+esc(j.meta)+'</span></div>';
+}).join("");
+document.getElementById("drift").innerHTML=DRIFT.map(function(d){
+  return '<div class="drift-row"><span class="sev '+d.sev+'">'+d.sev+'</span><span>'+esc(d.text)+'</span></div>';
+}).join("");
+document.getElementById("drift-toggle").addEventListener("click",function(){
+  var box=document.getElementById("drift"), verdict=document.getElementById("drift-verdict");
+  var open=box.hidden;
+  box.hidden=!open; verdict.hidden=!open;
+  this.setAttribute("aria-pressed",open?"true":"false");
+  this.textContent=open?"Hide drift report":"Show drift report";
+});
+render();
+</script>
+</body>
+</html>
